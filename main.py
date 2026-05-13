@@ -7,27 +7,40 @@ def main():
     
     while True:
         user_input = input("Enter a command: ").strip()
-        if not user_input: continue
+        if not user_input:
+            continue
         
         command, *args = parse_input(user_input)
 
-        if command in ["close", "exit"]:
-            print("Good bye!")
-            break
-        elif command == "hello":
-            print("How can I help you?")
-        elif command == "add":
-            print(add_contact(args, book))
-        elif command == "add-birthday":
-            print(add_birthday(args, book))
-        elif command == "show-birthday":
-            print(show_birthday(args, book))
-        elif command == "birthdays":
-            print(birthdays(args, book))
-        elif command == "all":
-            for name, record in book.data.items(): print(record)
-        else:
-            print("Invalid command.")
+        match command:
+            case "close" | "exit":
+                print("Good bye!")
+                break
+                
+            case "hello":
+                print("How can I help you?")
+                
+            case "add":
+                print(add_contact(args, book))
+                
+            case "add-birthday":
+                print(add_birthday(args, book))
+                
+            case "show-birthday":
+                print(show_birthday(args, book))
+                
+            case "birthdays":
+                print(birthdays(args, book))
+                
+            case "all":
+                if not book.data:
+                    print("Address book is empty.")
+                else:
+                    for record in book.data.values():
+                        print(record)
+                        
+            case _:
+                print("Invalid command.")
 
 if __name__ == "__main__":
     main()
