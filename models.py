@@ -60,14 +60,35 @@ class AddressBook(UserDict):
     def get_upcoming_birthdays(self):
         upcoming_birthdays = []
         today = datetime.today().date()
+        
         for record in self.data.values():
-            if record.birthday:
-                birthday_this_year = record.birthday.value.replace(year=today.year)
-                if birthday_this_year < today:
-                    birthday_this_year = birthday_this_year.replace(year=today.year + 1)
-                if 0 <= (birthday_this_year - today).days <= 7:
-                    congratulation_date = birthday_this_year
-                    if congratulation_date.weekday() == 5: congratulation_date += timedelta(days=2)
-                    elif congratulation_date.weekday() == 6: congratulation_date += timedelta(days=1)
-                    upcoming_birthdays.append({"name": record.name.value, "congratulation_date": congratulation_date.strftime("%d.%m.%Y")})
+            # Захисна умова 1: якщо немає дня народження, йдемо далі
+            if not record.birthday:
+                continue
+                
+            # Визначаємо дату ДН у цьому році
+            birthday_this_year = record.birthday.value.replace(year=today.year)
+            if birthday_this_year < today:
+                birthday_this_year = birthday_this_year.replace(year=today.year + 1)
+            
+            # Захисна умова 2: якщо ДН не в межах наступних 7 днів, йдемо далі
+            days_until_birthday = (birthday_this_year - today).days
+            if not (0 <= days_until_birthday <= 7):
+                continue
+                
+            # Розрахунок дати привітання (перенесення вихідних)
+            congratulation_date = birthday_this_year
+            weekday = congratulation_date.weekday()
+            
+            if weekday == 5:    # Субота
+                congratulation_date += timedelta(days=2)
+            elif weekday == 6:  # Неділя
+                congratulation_date += timedelta(days=1)
+                
+            upcoming_birthdays.append({
+                "name": record.name.value, 
+                "congratulation_date": congratulation_date.strftime("%d.%m.%Y")
+            })
+            
         return upcoming_birthdays
+  
