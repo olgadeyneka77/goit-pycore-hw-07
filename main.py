@@ -5,6 +5,7 @@ def main():
     book = AddressBook()
     print("Welcome to the assistant bot!")
     
+    
     while True:
         user_input = input("Enter a command: ").strip()
         if not user_input:
