@@ -1,6 +1,7 @@
 Personal Assistant Bot (Address Book) 📱
 A professional console-based assistant bot designed to manage your contacts efficiently. Built with Python, this application allows you to store names, multiple phone numbers, and birthdays, while providing automated reminders for upcoming celebrations.
 
+
 Key Features
 💾 Contact Management: Add new contacts or update existing ones with multiple phone numbers.
 
@@ -11,6 +12,7 @@ Key Features
 ✅ Data Validation: Built-in validation for phone numbers (strict 10-digit format) and dates (DD.MM.YYYY).
 
 🧱 Modular Architecture: Organized into models.py, handlers.py, and main.py for better maintainability and clean code.
+
 
 Command,Description,Example
 hello,Receive a friendly greeting,hello
@@ -23,6 +25,7 @@ show-birthday,View a contact's birthday,show-birthday Olga
 birthdays,Show upcoming birthdays (next 7 days),birthdays
 close / exit,Terminate the application,exit
 
+
 ### Project Structure
 
 main.py: The entry point of the application. Contains the main loop and command routing.
@@ -30,6 +33,7 @@ main.py: The entry point of the application. Contains the main loop and command 
 handlers.py: Contains logic for processing user input and the @input_error decorator.
 
 models.py: Defines core data structures (AddressBook, Record, Field) and business logic.
+
 
 
 ### How to Install and Run
