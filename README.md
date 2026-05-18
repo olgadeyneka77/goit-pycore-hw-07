@@ -16,12 +16,12 @@ Key Features
 
 Command,Description,Example
 hello,Receive a friendly greeting,hello
-add,Add a contact or a new phone,add Olga 0954656234
-change,Replace an old phone number,change Olga 0954656234 0991234567
-phone,Display phones for a contact,phone Olga
+add,Add a contact or a new phone,add Hanna 0954656234
+change,Replace an old phone number,change Hanna 0954656234 0991234567
+phone,Display phones for a contact,phone Hanna
 all,Show all contacts in the book,all
-add-birthday,Set a birthday for a contact,add-birthday Olga 10.05.1990
-show-birthday,View a contact's birthday,show-birthday Olga
+add-birthday,Set a birthday for a contact,add-birthday Hanna 10.05.1990
+show-birthday,View a contact's birthday,show-birthday Hanna
 birthdays,Show upcoming birthdays (next 7 days),birthdays
 close / exit,Terminate the application,exit
 
