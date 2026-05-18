@@ -1,10 +1,17 @@
 from models import AddressBook
-from handlers import parse_input, add_contact, add_birthday, show_birthday, birthdays
+from handlers import (
+    parse_input, 
+    add_contact, 
+    change_contact,  
+    show_phone,     
+    add_birthday, 
+    show_birthday, 
+    birthdays
+)
 
 def main():
     book = AddressBook()
     print("Welcome to the assistant bot!")
-    
     
     while True:
         user_input = input("Enter a command: ").strip()
@@ -23,6 +30,12 @@ def main():
                 
             case "add":
                 print(add_contact(args, book))
+                
+            case "change":  
+                print(change_contact(args, book))
+                
+            case "phone":  
+                print(show_phone(args, book))
                 
             case "add-birthday":
                 print(add_birthday(args, book))
